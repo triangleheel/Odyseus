@@ -56,3 +56,23 @@ component.
 
 > Pre-loaded benefit amounts are current best-effort estimates — **card terms
 > change, so verify with your issuer before relying on them.**
+
+## MCP servers
+
+This repo ships a project-scoped `.mcp.json` that registers the
+[refero](https://refero.design) design MCP server over HTTP for Claude Code.
+
+The `Authorization` header reads the token from the `REFERO_API_KEY`
+environment variable instead of hardcoding it, so no secret is committed to
+git. Export the token before launching Claude Code:
+
+```bash
+export REFERO_API_KEY="mcp-xxxxxxxxxxxxxxxx"
+```
+
+Equivalent one-off CLI registration (local scope, token inline):
+
+```bash
+claude mcp add --transport http refero https://api.refero.design/mcp \
+  --header "Authorization: Bearer $REFERO_API_KEY"
+```
